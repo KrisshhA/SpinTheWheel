@@ -5,34 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="main.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
     <div class="wheel-container">
 
-        <svg class="wheel" viewBox="0 0 200 200">
-            <path d="M100,100 L100,0 A100,100 0 0,1 186.603,50 Z" fill="#f4d03f" stroke="white" stroke-width="2" />
-            <path d="M100,100 L186.603,50 A100,100 0 0,1 186.603,150 Z" fill="#27ae60" stroke="white" stroke-width="2" />
-            <path d="M100,100 L186.603,150 A100,100 0 0,1 100,200 Z" fill="#2980b9" stroke="white" stroke-width="2" />
-            <path d="M100,100 L100,200 A100,100 0 0,1 13.397,150 Z" fill="#e74c3c" stroke="white" stroke-width="2" />
-            <path d="M100,100 L13.397,150 A100,100 0 0,1 13.397,50 Z" fill="#8e44ad" stroke="white" stroke-width="2" />
-            <path d="M100,100 L13.397,50 A100,100 0 0,1 100,0 Z" fill="#f39c12" stroke="white" stroke-width="2" />
+        <svg id="wheel" viewBox="0 0 200 200">
+
         </svg>
-
-        <!-- 
-        M centerX,centerY
-        L startX,startY
-        A radius,radius 0 0,1 endX,endY 
-        -->
-
-        <!--
-        startAngleInRadians = previous sector's end angle in radians (starting from 0)
-        endAngleInRadians = startAngleInRadians + 360/numberOfSectors in radians
-        startX = centerX + radius * cos(startAngleInRadians)
-        startY = centerY + radius * sin(startAngleInRadians)
-        endX   = centerX + radius * cos(endAngleInRadians)
-        endY   = centerY + radius * sin(endAngleInRadians) 
-        -->
-        
     </div>
+
+
+    <textarea id="nameInput" rows="6" cols="40" placeholder="Enter names, one per line or separated by commas"></textarea>
+    <button id="processButton">Process Names</button>
+    
 </body>
 </html>
