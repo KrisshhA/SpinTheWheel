@@ -16,12 +16,15 @@ processButton.addEventListener('click', () => {
     console.log("N: ", nameCount);
     let startAngle = 0;
     let endAngle = 360/nameCount * (Math.PI / 180);
-    for(let i=1; i<= nameCount; i++) {
+    for(let i=0; i< nameCount; i++) {
         let newSector = document.createElementNS("http://www.w3.org/2000/svg", "path");
         let startX = centerX + radius * Math.cos(startAngle);
         let startY = centerY + radius * Math.sin(startAngle);
         let endX = centerX + radius * Math.cos(endAngle);
         let endY = centerY + radius * Math.sin(endAngle);
+
+        
+        let label = addLabel(startAngle, endAngle, names[i])
 
         startAngle = endAngle;
         endAngle += 360/nameCount * (Math.PI / 180);
@@ -31,6 +34,7 @@ processButton.addEventListener('click', () => {
         // newSector.setAttribute("stroke", "white");
         // newSector.setAttribute("stroke-width", "2");
         wheel.appendChild(newSector);
+        wheel.appendChild(label);
     }
 
 
@@ -49,6 +53,26 @@ processButton.addEventListener('click', () => {
 
 
 });
+
+function addLabel(startAngle, endAngle, labelText) {
+    let midAngle = (startAngle + endAngle) / 2;
+    labelRadius = radius * 0.6;
+
+    let labelX = centerX + labelRadius * Math.cos(midAngle);
+    let labelY = centerY + labelRadius * Math.sin(midAngle);
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    const t = document.createElementNS(svgNS, "text");
+    t.setAttribute("x", labelX);
+    t.setAttribute("y", labelY);
+    t.setAttribute("text-anchor", "middle");
+    t.setAttribute("dominant-baseline", "middle"); // centers vertically
+    t.setAttribute("fill", "#fff");                 // or any color
+    t.setAttribute("font-size", "14");              // adjust as needed
+    t.textContent = labelText;
+
+    return t;
+}
 
 function nextColour() {
     if(num_colour < colours.length) {
