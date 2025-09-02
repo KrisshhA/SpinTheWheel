@@ -8,13 +8,22 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-    <div class="wheel-container">
+    <div id="main-container">
+        <div class="wheel-container">
 
-        <svg id="wheel" viewBox="0 0 200 200">
+            <svg id="wheel" viewBox="0 0 200 200">
 
-        </svg>
-        <div id="midCircle"></div>
+            </svg>
+            <div id="midCircle"></div>
+        </div>
+
+        <div id="selector-container">
+            <svg id="selector" viewBox="0 0 200 200">
+                <path d="M0,100 L190,0 L150,100 L190,200 L0,100 Z" fill="#2980b9" stroke="white" stroke-width="2" />
+            </svg>
+        </div>
     </div>
+    
 
 
     <textarea id="nameInput" rows="6" cols="40" placeholder="Enter names, one per line or separated by commas"></textarea>
